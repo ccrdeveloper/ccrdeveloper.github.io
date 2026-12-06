@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCR Dev — Independent Android Studio | Offline-First & Privacy-Respecting Apps</title>
+  <meta name="description" content="Official developer website for CCR Dev on Google Play. Explore 17+ offline-first, zero-account Android apps for PDF productivity, health tracking, and everyday utilities." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-3 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700/60 text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-cyan-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          CCR
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white block leading-none">CCR Dev</span>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide uppercase">Android Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#apps" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Apps Catalog</a>
+        <a href="#philosophy" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Philosophy</a>
+        <a href="#compliance" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Privacy &amp; app-ads.txt</a>
+        <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Support</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 transition-colors">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+
+        <a href="https://play.google.com/store/apps/dev?id=7195471532265278405" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white text-sm font-semibold shadow-sm transition-all">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.532.238-1.01.609-1.33zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.75 1.75 0 0 1 0 3.03l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
+          </svg>
+          <span class="hidden sm:inline">Google Play</span>
+          <span class="sm:hidden">Store</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
+      <a href="#apps" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Apps Catalog (17)</a>
+      <a href="#philosophy" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Our Philosophy</a>
+      <a href="#compliance" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Privacy &amp; app-ads.txt</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Contact Support</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <!-- Decorative Background Glow -->
+    <div class="pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80" aria-hidden="true">
+      <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-brand-500 to-cyan-400 opacity-20 dark:opacity-15 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200/80 dark:border-brand-800/70 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Official Google Play Developer ID: 7195471532265278405
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.12]">
+        Focused Android Tools Built for <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-500 to-cyan-500">Speed &amp; Privacy.</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        CCR Dev is an independent Android development studio crafting lightweight, offline-first utility, PDF productivity, and personal health apps—with zero mandatory accounts and complete local data ownership.
+      </p>
+
+      <!-- Hero CTA Buttons -->
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+        <a href="https://play.google.com/store/apps/dev?id=7195471532265278405" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.532.238-1.01.609-1.33zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.75 1.75 0 0 1 0 3.03l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
+          </svg>
+          Explore CCR Dev on Google Play
+        </a>
+
+        <a href="#apps" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-base border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+          Browse All 17 Apps
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Trust Metrics -->
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">17</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Published Android Apps</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">100%</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Offline-First Core</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">Zero</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Accounts or Sign-Ups</div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+          <div class="text-2xl sm:text-3xl font-extrabold text-cyan-600 dark:text-cyan-400">JSON/CSV</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Local Backup &amp; Export</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Philosophy Section -->
+  <section id="philosophy" class="py-14 sm:py-20 border-y border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Why Users Trust CCR Dev Apps</h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Every application in our catalog is engineered around four non-negotiable principles.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4">
+            <i data-lucide="wifi-off" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Offline-First Architecture</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Scan documents, sign PDFs, log water intake, or track workouts anywhere—even in airplane mode or low-connectivity zones.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Zero Account Required</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Open the app and start working immediately. No forced email registration, no password fatigue, and no cloud profiling.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+            <i data-lucide="hard-drive-download" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Local Data Ownership</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Your records stay securely on your Android device with straightforward JSON, CSV, or PDF export options whenever you want backups.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Clean, Focused UX</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Modern Material 3 interfaces with fast startup times, dark mode support, and intuitive workflows built for daily reliability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps Catalog Section -->
+  <section id="apps" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Google Play Portfolio</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Published Android Apps</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+            Browse all 17 official CCR Dev applications. Filter by category or search by keyword and package ID.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="app-search" type="text" placeholder="Search apps (e.g., PDF, water, QR)..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-shadow" />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-filters" class="flex flex-wrap items-center gap-2 mb-8">
+        <button data-category="All" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">
+          All Apps (17)
+        </button>
+        <button data-category="Productivity & PDF" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">
+          Productivity &amp; PDF (6)
+        </button>
+        <button data-category="Health & Habits" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">
+          Health &amp; Habits (5)
+        </button>
+        <button data-category="Lifestyle & Tools" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">
+          Lifestyle &amp; Tools (6)
+        </button>
+      </div>
+
+      <!-- Apps Grid -->
+      <div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">No matching apps found</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing your search query or switching back to "All Apps".</p>
+        <button id="reset-filters-btn" class="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy & Google Play Developer Verification Section -->
+  <section id="compliance" class="py-16 sm:py-20 bg-white dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Privacy Policy Overview -->
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-4">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            Privacy Commitment &amp; Data Safety
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Privacy Policy Summary</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            CCR Dev builds privacy-first software. Across our portfolio of Android applications, user-created records—including PDFs, receipts, health metrics, hydration logs, workout routines, and checklists—are stored locally on your device.
+          </p>
+
+          <ul class="mt-5 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>No Personal Account Harvesting:</strong> We do not require account creation or collect personal identity profiles on external servers.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>Transparent Permissions:</strong> Camera and storage permissions are requested strictly on-demand for features like document scanning, GPS photo stamping, or local file export.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong>Ad-Supported Free Tiers:</strong> Certain free apps display standard Google AdMob ads in compliance with Google Play Developer Program Policies.</span>
+            </li>
+          </ul>
+
+          <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Questions about data safety or app permissions?</span>
+            <a href="mailto:ccrdevbusiness@gmail.com?subject=Privacy%20Inquiry%20-%20CCR%20Dev" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+              Contact Privacy Support
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Developer Verification & app-ads.txt Helper Card -->
+        <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-slate-900 text-slate-100 border border-slate-800 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold">
+              <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+              Developer Verification
+            </span>
+            <span class="text-xs font-mono text-slate-400">Play Console Ready</span>
+          </div>
+
+          <h3 class="text-xl font-bold text-white">Official Developer Metadata</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            Verified contact and store details linked to Google Play Developer Account <span class="font-mono text-slate-200">7195471532265278405</span>.
+          </p>
+
+          <div class="mt-5 space-y-3 text-xs font-mono bg-slate-950/90 p-4 rounded-2xl border border-slate-800">
+            <div>
+              <span class="text-slate-500 block">Developer Name:</span>
+              <span class="text-emerald-400">CCR Dev</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Developer Store URL:</span>
+              <span class="text-slate-200 break-all">https://play.google.com/store/apps/dev?id=7195471532265278405</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Official Support Email:</span>
+              <span class="text-cyan-400">ccrdevbusiness@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <button id="copy-dev-url" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copy Play Store URL
+            </button>
+            <button id="copy-email-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-xs font-semibold text-white transition-colors">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              Copy Support Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800/80 pt-14 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-cyan-500 flex items-center justify-center text-white font-extrabold text-sm">
+              CCR
+            </div>
+            <span class="font-extrabold text-xl text-slate-900 dark:text-white">CCR Dev</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 max-w-md">
+            Independent Android app studio dedicated to practical, offline-capable tools that respect your time, battery, and privacy.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <a href="mailto:ccrdevbusiness@gmail.com" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-brand-500 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+            ccrdevbusiness@gmail.com
+          </a>
+
+          <a href="https://play.google.com/store/apps/dev?id=7195471532265278405" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-brand-600 hover:opacity-95 text-white text-sm font-semibold transition-opacity">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            Google Play Developer Page
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <p>&copy; <span id="current-year">2026</span> CCR Dev. All rights reserved. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+        <div class="flex items-center gap-5">
+          <a href="#apps" class="hover:text-slate-800 dark:hover:text-slate-200">17 Apps</a>
+          <a href="#philosophy" class="hover:text-slate-800 dark:hover:text-slate-200">Philosophy</a>
+          <a href="#compliance" class="hover:text-slate-800 dark:hover:text-slate-200">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive App Catalog & UI Logic -->
+  <script>
+    // Complete catalog of CCR Dev's 17 published Android apps
+    const APPS_DATA = [
+      {
+        name: "Biller: Invoice & Payment Proof",
+        packageId: "com.ccrdev.receiptmaker",
+        category: "Productivity & PDF",
+        icon: "receipt",
+        gradient: "from-indigo-500 to-blue-600",
+        tag: "PDF & Billing",
+        description: "Generate clean professional invoices, payment receipts, and proof of purchase PDFs offline in seconds."
+      },
+      {
+        name: "Doku: Fill & Sign Form PDF",
+        packageId: "com.ccrdev.pdfformsigner",
+        category: "Productivity & PDF",
+        icon: "pen-tool",
+        gradient: "from-blue-600 to-cyan-500",
+        tag: "e-Signature",
+        description: "Fill out PDF forms, draw reusable electronic signatures, insert dates and checkmarks, and export instantly."
+      },
+      {
+        name: "VES: View, Edit, Scan PDF",
+        packageId: "com.ccrdev.vesvieweditscanpdf",
+        category: "Productivity & PDF",
+        icon: "scan-line",
+        gradient: "from-violet-600 to-indigo-600",
+        tag: "All-in-One PDF",
+        description: "Fast document scanner, PDF reader, page organizer, and lightweight PDF editor built for everyday office work."
+      },
+      {
+        name: "Simple Checklist: To-Do & Tasks",
+        packageId: "com.ccrdev.ticklist",
+        category: "Productivity & PDF",
+        icon: "check-square",
+        gradient: "from-emerald-500 to-teal-600",
+        tag: "Task Manager",
+        description: "Distraction-free daily checklist and task organizer with instant startup and zero cloud clutter."
+      },
+      {
+        name: "DreamList: Wishlist & Planner",
+        packageId: "com.ccrdev.wishlistandplanner",
+        category: "Productivity & PDF",
+        icon: "gift",
+        gradient: "from-pink-500 to-rose-600",
+        tag: "Goal Planner",
+        description: "Organize personal wishlists, gift ideas, and savings targets neatly on your device."
+      },
+      {
+        name: "YourList: Grocery & Budget",
+        packageId: "com.ccrdev.groceryshoppinglist",
+        category: "Productivity & PDF",
+        icon: "shopping-cart",
+        gradient: "from-teal-500 to-emerald-600",
+        tag: "Smart Shopping",
+        description: "Plan grocery runs, track item prices in real time, and stay on top of household shopping budgets."
+      },
+      {
+        name: "BrewPal: Coffee & Caffeine Log",
+        packageId: "com.ccrdev.coffeetracker",
+        category: "Health & Habits",
+        icon: "coffee",
+        gradient: "from-amber-600 to-orange-700",
+        tag: "Caffeine Tracker",
+        description: "Monitor daily coffee cups, espresso shots, and estimated caffeine intake to maintain healthy sleep habits."
+      },
+      {
+        name: "HydroPal: Drink Water Log",
+        packageId: "com.ccrdev.waterintake",
+        category: "Health & Habits",
+        icon: "droplets",
+        gradient: "from-sky-500 to-blue-600",
+        tag: "Hydration",
+        description: "Simple daily water intake tracker with custom cup sizes, smart reminders, and visual hydration streaks."
+      },
+      {
+        name: "TrackHealth: Your MCU Notes",
+        packageId: "com.ccrdev.trackhealth",
+        category: "Health & Habits",
+        icon: "heart-pulse",
+        gradient: "from-rose-500 to-red-600",
+        tag: "Health Log",
+        description: "Keep personal medical check-up notes, lab indicators, and vital records organized privately offline."
+      },
+      {
+        name: "Remind Me: Pill & Vitamin Reminder Log",
+        packageId: "com.ccrdev.remindme",
+        category: "Health & Habits",
+        icon: "pill",
+        gradient: "from-purple-500 to-indigo-600",
+        tag: "Medication",
+        description: "Reliable daily medication, supplement, and vitamin schedule alerts with adherence history logging."
+      },
+      {
+        name: "Gym Workout & Lifting",
+        packageId: "com.ccrdev.gymworkoutlifting",
+        category: "Health & Habits",
+        icon: "dumbbell",
+        gradient: "from-slate-700 to-slate-900",
+        tag: "Strength Log",
+        description: "Log sets, reps, weights, and progressive overload routines in the gym without needing internet access."
+      },
+      {
+        name: "ERead: EPUB & PDF Reader",
+        packageId: "com.ccrdev.ereaderebook",
+        category: "Lifestyle & Tools",
+        icon: "book-open",
+        gradient: "from-amber-500 to-yellow-600",
+        tag: "eBook Reader",
+        description: "Comfortable offline eBook reader supporting EPUB and PDF formats with customizable typography and themes."
+      },
+      {
+        name: "TimeMark: GPS Camera",
+        packageId: "com.ccrdev.timemarkgpscamera",
+        category: "Lifestyle & Tools",
+        icon: "map-pin",
+        gradient: "from-emerald-600 to-cyan-600",
+        tag: "Timestamp Photo",
+        description: "Capture field photos stamped with accurate date, time, GPS coordinates, and custom location notes."
+      },
+      {
+        name: "Scano: QR & Barcode Maker",
+        packageId: "com.ccrdev.scanqrmaker",
+        category: "Lifestyle & Tools",
+        icon: "qr-code",
+        gradient: "from-indigo-600 to-purple-600",
+        tag: "QR & Barcode",
+        description: "Scan any QR code or product barcode instantly and generate custom codes for Wi-Fi, URLs, and text."
+      },
+      {
+        name: "Sports Clock Timer / Match Timer",
+        packageId: "com.ccrdev.sportsclocktimer",
+        category: "Lifestyle & Tools",
+        icon: "timer",
+        gradient: "from-orange-500 to-red-600",
+        tag: "Match Clock",
+        description: "High-visibility scoreboard stopwatch, half-time countdown, and interval timer for coaches and referees."
+      },
+      {
+        name: "Match Scheduler: Bracket & League",
+        packageId: "com.ccrdev.matchscheduler",
+        category: "Lifestyle & Tools",
+        icon: "trophy",
+        gradient: "from-yellow-500 to-amber-600",
+        tag: "Tournament",
+        description: "Create knockout brackets, round-robin leagues, fixtures, and standings offline for local tournaments."
+      },
+      {
+        name: "Morse Learner",
+        packageId: "com.morselearner",
+        category: "Lifestyle & Tools",
+        icon: "radio",
+        gradient: "from-cyan-600 to-teal-700",
+        tag: "Morse Code",
+        description: "Interactive Morse code trainer and translator with audio tones, flashlight signaling, and practice drills."
+      }
+    ];
+
+    // State
+    let activeCategory = "All";
+    let searchQuery = "";
+
+    // DOM Elements
+    const appsGrid = document.getElementById("apps-grid");
+    const emptyState = document.getElementById("empty-state");
+    const searchInput = document.getElementById("app-search");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const resetFiltersBtn = document.getElementById("reset-filters-btn");
+    const themeToggle = document.getElementById("theme-toggle");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    // Initialize Theme
+    function initTheme() {
+      const savedTheme = localStorage.getItem("ccrdev-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("ccrdev-theme", isDark ? "dark" : "light");
+    });
+
+    // Mobile Menu Toggle
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = message;
+      toast.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-4", "opacity-0");
+      });
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 2600);
+    }
+
+    // Clipboard Copy Fallback (works inside sandboxed iframes)
+    function copyText(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Unable to copy automatically");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    document.getElementById("copy-dev-url").addEventListener("click", () => {
+      copyText("https://play.google.com/store/apps/dev?id=7195471532265278405", "Developer Store URL copied!");
+    });
+
+    document.getElementById("copy-email-btn").addEventListener("click", () => {
+      copyText("ccrdevbusiness@gmail.com", "Support email copied!");
+    });
+
+    // Render App Cards
+    function renderApps() {
+      const query = searchQuery.trim().toLowerCase();
+      const filtered = APPS_DATA.filter(app => {
+        const matchesCategory = activeCategory === "All" || app.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          app.name.toLowerCase().includes(query) ||
+          app.description.toLowerCase().includes(query) ||
+          app.packageId.toLowerCase().includes(query) ||
+          app.tag.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        appsGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      appsGrid.innerHTML = filtered.map(app => {
+        const playUrl = `https://play.google.com/store/apps/details?id=${app.packageId}`;
+        return `
+          <article class="group flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600 shadow-sm hover:shadow-xl hover:shadow-slate-200/40 dark:hover:shadow-black/30 transition-all duration-300">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${app.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0">
+                  <i data-lucide="${app.icon}" class="w-7 h-7"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                  ${app.tag}
+                </span>
+              </div>
+
+              <h3 class="mt-5 text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors leading-snug">
+                ${app.name}
+              </h3>
+
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                ${app.description}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate" title="${app.packageId}">
+                  ${app.packageId}
+                </span>
+                <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 shrink-0">
+                  Offline Ready
+                </span>
+              </div>
+
+              <a href="${playUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 dark:bg-slate-800 dark:hover:bg-brand-600 text-white text-sm font-semibold transition-colors">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.532.238-1.01.609-1.33zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.75 1.75 0 0 1 0 3.03l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
+                </svg>
+                Get on Google Play
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    // Filter Button Events
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category;
+        filterButtons.forEach(b => {
+          b.classList.remove("bg-brand-600", "text-white", "shadow-sm");
+          b.classList.add("bg-white", "dark:bg-slate-900", "text-slate-700", "dark:text-slate-300", "border", "border-slate-200", "dark:border-slate-800");
+        });
+        btn.classList.remove("bg-white", "dark:bg-slate-900", "text-slate-700", "dark:text-slate-300", "border", "border-slate-200", "dark:border-slate-800");
+        btn.classList.add("bg-brand-600", "text-white", "shadow-sm");
+        renderApps();
+      });
+    });
+
+    // Search Input Event
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderApps();
+    });
+
+    // Reset Filters
+    resetFiltersBtn.addEventListener("click", () => {
+      activeCategory = "All";
+      searchQuery = "";
+      searchInput.value = "";
+      filterButtons[0].click();
+    });
+
+    // Initialize on load
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+    initTheme();
+    renderApps();
+  </script>
+</body>
+</html>
